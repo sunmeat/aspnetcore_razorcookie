@@ -1,0 +1,53 @@
+﻿@page
+@model Cookie.Pages.CreateModel
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <meta charset="utf-8" />
+    <title>Авторизація</title>
+</head>
+<body>
+    @using (Html.BeginForm())
+    {
+        <div>
+            @if (Request.Cookies["login"] == null)
+            {
+                @Html.ValidationSummary(true, "")
+                <div>
+                    @Html.LabelFor(model => model.login.UserName)
+                    <div>
+                        @Html.EditorFor(model => model.login.UserName)
+                        @Html.ValidationMessageFor(model => model.login.UserName, "")
+                    </div>
+                </div>
+
+                <div>
+                    @Html.LabelFor(model => model.login.Password)
+                    <div>
+                        @Html.PasswordFor(model => model.login.Password)
+                        @Html.ValidationMessageFor(model => model.login.Password, "")
+                    </div>
+                </div>
+
+                <div>
+                    <div>
+                        <input type="submit" value="Увійти" />
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div>
+                    <div>
+                        Вводити логін та пароль вже не потрібно!
+                    </div>
+                    <a href="Index">На головну сторінку</a>
+                </div>
+            }
+        </div>
+    }
+</body>
+</html>

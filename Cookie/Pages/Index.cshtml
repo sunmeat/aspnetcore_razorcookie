@@ -1,0 +1,27 @@
+﻿@page
+@model IndexModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <meta charset="utf-8" />
+    <title>Авторизація</title>
+</head>
+<body>
+    @{
+        <div>
+            Вітаємо, @Request.Cookies["login"]
+        </div>
+    }
+
+    <form method="post">
+        <div>
+            <input type="submit" value="Вийти з системи" />
+        </div>
+    </form>
+    <div>
+        <a href="Create">На сторінку авторизації</a>
+    </div>
+</body>
+</html>
